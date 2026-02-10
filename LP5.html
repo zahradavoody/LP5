@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DoriumLand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --green-bg:#eaf6f1;
+  --green-border:#7fc7a8;
+  --blue-bg:#eef6fb;
+  --btn-green:#4caf8f;
+  --btn-blue:#4da3d9;
+  --text:#2b2b2b;
+}
+
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  margin:0;
+  background:#fff;
+  color:var(--text);
+}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  border-bottom:2px solid #ddd;
+}
+header .logo{font-size:22px;font-weight:bold}
+header button{
+  margin-left:10px;
+  padding:8px 18px;
+  border-radius:8px;
+  border:1px solid #aaa;
+  background:white;
+  cursor:pointer;
+}
+
+/* Sections */
+section{
+  margin:50px 6%;
+  padding:60px 10%;
+  border:4px solid var(--green-border);
+  border-radius:22px;
+  background:var(--green-bg);
+  position:relative;
+}
+
+h1{text-align:center;font-size:44px}
+h2{margin-top:0;font-size:26px}
+
+.center{text-align:center}
+p{line-height:1.7}
+
+/* Images */
+.section-img{
+  margin-top:30px;
+  width:100%;
+  max-height:320px;
+  object-fit:cover;
+  border-radius:18px;
+  border:3px solid #b7dbc9;
+}
+
+/* Tabs */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.tab{
+  padding:10px 18px;
+  border-radius:10px;
+  border:2px solid #8fbfdd;
+  background:white;
+  cursor:pointer;
+}
+.tab.active{background:var(--blue-bg);font-weight:bold}
+
+.tab-content{
+  margin-top:20px;
+  padding:25px;
+  border-radius:16px;
+  background:white;
+  border:2px solid #9fd6c1;
+}
+
+/* Inner Box */
+.inner-box{
+  margin-top:30px;
+  padding:30px;
+  border-radius:18px;
+  background:var(--blue-bg);
+  border:3px solid #9bbfe5;
+}
+
+/* Buttons */
+.btn{
+  position:absolute;
+  right:30px;
+  bottom:25px;
+  padding:14px 28px;
+  border-radius:14px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  border:none;
+  box-shadow:0 8px 18px rgba(0,0,0,0.2);
+}
+.btn.green{background:linear-gradient(135deg,#4caf8f,#3d9c7c)}
+.btn.blue{background:linear-gradient(135deg,#4da3d9,#357fb3)}
+.btn.left{left:30px;right:auto}
+
+/* History */
+.history-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+.history-box{
+  height:160px;
+  border:3px dashed #7fc7a8;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  background:white;
+}
+
+/* Footer */
+footer{
+  margin-top:60px;
+  padding:30px;
+  text-align:center;
+  background:#f5f5f5;
+  border-top:2px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DoriumLand</div>
+  <div>
+    <button>Login</button>
+    <button>Sign Up</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="center">
+  <h1>Welcome to DoriumLand</h1>
+  <h3>Create wealth in sustainable way</h3>
+  <p>
+    DoriumLand is a sustainable digital city where communities, machines, and enterprises work together.<br>
+    Here, real-world actions turn into measurable ESG value, data, and economic rewards.
+  </p>
+  <img class="section-img" src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1200&fit=crop">
+</section>
+
+<!-- WHO ACTS -->
+<section>
+<h2>Who acts in DoriumLand?</h2>
+<div class="tabs">
+  <div class="tab active" onclick="showTab('cit')">Citizens</div>
+  <div class="tab" onclick="showTab('ent')">Enterprises</div>
+  <div class="tab" onclick="showTab('inv')">Investors</div>
+  <div class="tab" onclick="showTab('ngo')">NGOs</div>
+  <div class="tab" onclick="showTab('com')">Community</div>
+</div>
+
+<div id="cit" class="tab-content">
+Citizens are the everyday actors of DoriumLand...
+</div>
+<div id="ent" class="tab-content" style="display:none">Enterprises are the economic engines of DoriumLand...</div>
+<div id="inv" class="tab-content" style="display:none">Investors fuel the growth of the city...</div>
+<div id="ngo" class="tab-content" style="display:none">NGOs are the guardians of purpose...</div>
+<div id="com" class="tab-content" style="display:none">The Community is the heart of DoriumLand...</div>
+
+<img class="section-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&fit=crop">
+</section>
+
+<!-- PRODUCTION -->
+<section>
+<h2>What’s the production of DoriumLand?</h2>
+<p>DoriumLand produces real impact...</p>
+
+<div class="inner-box">
+  <div class="tabs">
+    <div class="tab active" onclick="showInner('bio')">Biofuel</div>
+    <div class="tab" onclick="showInner('data')">ESG Data</div>
+    <div class="tab" onclick="showInner('rep')">ESG Report</div>
+  </div>
+  <div id="bio" class="tab-content">Sustainable biofuel from waste streams...</div>
+  <div id="data" class="tab-content" style="display:none">Live, verifiable ESG data...</div>
+  <div id="rep" class="tab-content" style="display:none">Auditable ESG reports...</div>
+</div>
+
+<img class="section-img" src="https://images.unsplash.com/photo-1581091215367-59ab6c6b9b8a?q=80&w=1200&fit=crop">
+</section>
+
+<!-- SERVICES -->
+<section>
+<h2>What services does the city offer?</h2>
+<p>DoriumLand provides practical ESG services...</p>
+<button class="btn blue">Go to Maritime Service</button>
+<img class="section-img" src="https://images.unsplash.com/photo-1565373677928-3f2f06c5d35c?q=80&w=1200&fit=crop">
+</section>
+
+<!-- EARN -->
+<section>
+<h2>How can you earn in DoriumLand?</h2>
+<p><b>Sustainable actions are rewarded.</b><br>
+Verified ESG data and activities earn badges and SoBz tokens.</p>
+
+<div class="tabs">
+  <div class="tab active">Waste Collection</div>
+  <div class="tab">Data Partnership</div>
+  <div class="tab">Gold NFT Contribution</div>
+  <div class="tab">Device Investing</div>
+</div>
+
+<img class="section-img" src="https://images.unsplash.com/photo-1581093588401-22a6b0b98c19?q=80&w=1200&fit=crop">
+</section>
+
+<!-- MONEY -->
+<section>
+<h2>What’s the money in this city?</h2>
+<p>
+The SOBZ Token is at the heart of DoriumLand ecosystem...
+</p>
+<img class="section-img" src="https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=800&fit=crop">
+</section>
+
+<!-- MARKETPLACE -->
+<section>
+<h2>Where is the marketplace in DoriumLand?</h2>
+<p>The Marketplace is where ESG value becomes liquid...</p>
+<button class="btn green">Go to Marketplace</button>
+<img class="section-img" src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f?q=80&w=1200&fit=crop">
+</section>
+
+<!-- GOVERNANCE -->
+<section>
+<h2>Who governs the city?</h2>
+<p>DoriumLand is governed by its community through DAO...</p>
+<button class="btn green">Enter DAO</button>
+<img class="section-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&fit=crop">
+</section>
+
+<!-- HISTORY -->
+<section>
+<h2>What’s history of the DoriumLand?</h2>
+<div class="history-grid">
+  <div class="history-box">Interview Video</div>
+  <div class="history-box">Community Story</div>
+  <div class="history-box">Documentary</div>
+</div>
+</section>
+
+<!-- WHY JOIN -->
+<section>
+<h2>Why join DoriumLand?</h2>
+<p>
+Because sustainability should be measurable, rewarding, and collaborative.<br>
+DoriumLand turns ESG from a cost into an opportunity.
+</p>
+<button class="btn left green">Join the DoriumLand</button>
+<img class="section-img" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&fit=crop">
+</section>
+
+<footer>
+© 2026 DoriumLand – Sustainable Digital City
+</footer>
+
+<script>
+function showTab(id){
+ document.querySelectorAll('.tab-content').forEach(x=>x.style.display='none');
+ document.getElementById(id).style.display='block';
+}
+function showInner(id){
+ document.querySelectorAll('.inner-box .tab-content').forEach(x=>x.style.display='none');
+ document.getElementById(id).style.display='block';
+}
+</script>
+
+</body>
+</html>
